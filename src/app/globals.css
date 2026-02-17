@@ -12,15 +12,76 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Theme animations */
+@keyframes confetti-fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes neon-pulse {
+  0%, 100% { text-shadow: 0 0 10px #4ade80, 0 0 20px #4ade80, 0 0 40px #4ade80; }
+  50% { text-shadow: 0 0 5px #4ade80, 0 0 10px #4ade80, 0 0 20px #4ade80; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes wave-motion {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(1deg); }
+  66% { transform: translateY(4px) rotate(-1deg); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes retro-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.animate-confetti { animation: confetti-fall linear infinite; }
+.animate-neon-glow { animation: neon-pulse 2s ease-in-out infinite; }
+.animate-sunset-shimmer { animation: shimmer 3s ease-in-out infinite; background-size: 200% auto; }
+.animate-wave { animation: wave-motion 3s ease-in-out infinite; }
+.animate-float { animation: gentle-float 4s ease-in-out infinite; }
+.animate-fire-flicker { animation: flicker 0.3s ease-in-out infinite alternate; }
+.animate-retro-pulse { animation: retro-bounce 2s ease-in-out infinite; }
+
+/* Confetti particles */
+.confetti-particle {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Toast */
+.toast-enter { animation: toast-in 0.3s ease-out; }
+.toast-exit { animation: toast-out 0.3s ease-in; }
+
+@keyframes toast-in {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes toast-out {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(100%); opacity: 0; }
 }
